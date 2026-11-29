@@ -261,6 +261,13 @@ main,header,footer{position:relative;z-index:1}
 section{padding-block:clamp(90px,12vw,170px)}
 .lab{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #BFB3AC;padding-top:14px;margin-bottom:clamp(44px,6vw,84px);font-size:13px}
 .lab span:last-child{color:var(--mute)}
+/* v38: the number goes first, «01. Что мы делаем:» — and the thread ties its loop around it */
+.lab{justify-content:flex-start}
+.lab span:last-child{order:-1;color:var(--wine)}
+.lab span:last-child:not(:empty){margin-right:.45em}
+html.threaded .lab span:last-child:not(:empty){margin-right:15px}
+.lab span:last-child:not(:empty)::after{content:"."}
+.lab span:first-child::after{content:":"}
 h2{margin:0;font-family:'Unbounded';font-weight:250;font-size:clamp(34px,5.2vw,80px);line-height:1.02;letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--wine)}
 
@@ -1216,6 +1223,13 @@ h2 em{font-style:normal;color:var(--wine)}
 .btn.f{background:var(--ink);color:var(--paper)}
 .btn:hover{background:var(--wine);border-color:var(--wine);color:var(--paper)}
 footer{border-top:1px solid var(--line)}
+/* v37 · rhythm without new colours: one thread through the page and evening light */
+.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3;overflow:visible}
+.thread path{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:761px){.lt-bar{transition:background .3s,border-color .3s}.lt-bar:not(.stuck){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}}
+#dusk{position:fixed;inset:0;pointer-events:none;z-index:4;background:#F3E7D8;mix-blend-mode:multiply;opacity:0}
+
+
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:26px;font-size:13px;color:var(--mute)}
 footer a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:color .3s}
 footer a:hover{color:var(--ink)}
@@ -1377,6 +1391,7 @@ html.lite .rest .bignum{display:none}
 .lt-tabs button:hover,.lt-tabs button.on{color:var(--ink)}
 .lt-tabs button.on::after{transform:scaleX(1)}
 .lt-end{padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(60px,8vw,120px)}
+.lt-end .lab{margin-bottom:0}
 .lt-end-t{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid #BFB3AC;padding-top:14px}
 .lt-end-r{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(24px,4vw,56px);margin-top:clamp(20px,2.6vw,32px)}
 .lt-full{position:relative;display:inline-flex;align-items:baseline;gap:8px;padding:6px 0 12px;background:none;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:clamp(15px,1.3vw,17px);color:var(--ink)}
@@ -1694,6 +1709,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114730019" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <canvas id="air" aria-hidden="true"></canvas>
+<div id="dusk" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <a class="m" href="#start">ЛАЙТБИЗИ</a>
@@ -1725,7 +1741,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
 </section>
 
 <section class="w fork" id="fork" aria-label="Выберите, как читать сайт">
-  <div class="lab"><span>Развилка</span><span></span></div>
+  <div class="lab"><span>Развилка</span><span>02</span></div>
   <div class="fk-grid">
     <div class="fk-left">
   <div class="fk-head">
@@ -1947,7 +1963,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
 </section>
 </div>
 <div class="w lt-end lite-only">
-  <span class="lt-end-t">Что дальше</span>
+  <div class="lab"><span>Что дальше</span><span></span></div>
   <div class="lt-end-r">
     <button class="cbtn lt-cta" type="button" data-open><span class="mk-o">Обсудить задачу</span></button>
     <button type="button" class="lt-full" data-site="full">Читать полную версию сайта <span aria-hidden="true">↓</span></button>
@@ -3386,6 +3402,9 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
         const n = String(++k).padStart(2, '0'); s.querySelector(':scope > .lab span:last-child').textContent = n;
         const bn = s.querySelector(':scope > .bignum'); if (bn) { bn.textContent = n; bn.classList.toggle('l', k % 2 === 1); bn.classList.toggle('r', k % 2 === 0); }
       });
+      // every stop is numbered, the fork too: the short version's tabs and its closing «Что дальше» follow the same count
+      document.querySelectorAll('.lt-tabs [data-go]').forEach((t, i) => { const n = document.querySelector(`#${['brief', 'work', 'price', 'faq'][i]} > .lab span:last-child`)?.textContent; const ii = t.querySelector('i'); if (n && ii) ii.textContent = n; });
+      const le = document.querySelector('.lt-end .lab span:last-child'); if (le) le.textContent = chosen === 'lite' ? String(k + 1).padStart(2, '0') : '';
     }
     const f1 = v => v.toFixed(1);
     // the short road runs straight down; the long one curls like loose yarn, one loop per stop on the way
@@ -3760,6 +3779,82 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
       .catch(() => { ferr.hidden = false; goal('form_fail', { channel: data.channel }); })
       .finally(() => { btn.disabled = false; sendLbl.nodeValue = 'Отправить'; });
   });
+})();
+</script>
+<script>
+/* v37 · one thread: starts from the «листайте» line, runs down the left margin, ties a small loop onto every section rule,
+   changes ink inside the night block and ends with a knot. It draws itself as you read. */
+(() => {
+  const main = document.querySelector('main'), NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'thread'); sv.setAttribute('aria-hidden', 'true');
+  sv.innerHTML = '<defs><linearGradient id="thInk" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#6B0F24"/><stop class="s1" offset="1" stop-color="#6B0F24"/><stop class="s2" offset="1" stop-color="#EFC3CC"/><stop offset="1" stop-color="#EFC3CC"/></linearGradient></defs><path stroke="url(#thInk)"/><circle r="2.6" fill="url(#thInk)"/>';
+  main.prepend(sv);
+  const path = sv.querySelector('path'), dot = sv.querySelector('circle'), grad = sv.querySelector('#thInk'), dusk = document.getElementById('dusk');
+  let P = [], C = [], Y = [], total = 0, built = false;
+  const bez = (a, b, c, d, n) => { const o = []; for (let i = 1; i <= n; i++) { const u = i / n, v = 1 - u; o.push([v*v*v*a[0] + 3*v*v*u*b[0] + 3*v*u*u*c[0] + u*u*u*d[0], v*v*v*a[1] + 3*v*v*u*b[1] + 3*v*u*u*c[1] + u*u*u*d[1]]); } return o; };
+  function build() {
+    const mt = main.getBoundingClientRect().top + scrollY, vw = document.documentElement.clientWidth, H = main.offsetHeight;
+    const labs = [...main.querySelectorAll('.lab, .lt-end-t')].filter(l => { const r = l.getBoundingClientRect(); return r.width > 0 && r.left > -2 && r.left < vw - 40; })
+      .map(l => { const r = l.getBoundingClientRect(), ns = l.classList.contains('lab') && l.querySelector('span:last-child'), nr = ns && ns.textContent.trim() && ns.firstChild ? (() => { const rg = document.createRange(); rg.selectNodeContents(ns.firstChild); return rg.getBoundingClientRect(); })() : null;   // the digits only, without the dot
+        return { x: r.left, y: r.top + scrollY - mt, num: nr && { cx: nr.left + nr.width / 2, cy: nr.top + nr.height / 2 + scrollY - mt, rx: nr.width / 2 + 9, ry: nr.height / 2 + 6 } }; }).sort((a, b) => a.y - b.y);
+    const on = labs.length && labs[0].x >= 60; document.documentElement.classList.toggle('threaded', !!on);   // room for the loop next to the number only where the thread is drawn
+    if (!on) { sv.style.display = 'none'; built = false; tick(); return; } sv.style.display = '';
+    const g = Math.max(8, Math.min(34, labs[0].x * .45)), R0 = vw < 760 ? 9 : 11;
+    const cue = document.querySelector('.scroll i'), cr = cue && cue.getBoundingClientRect();
+    let cur = cr && cr.height ? [cr.left + cr.width / 2, cr.bottom + scrollY - mt] : [labs[0].x - g, Math.max(0, labs[0].y - 260)];
+    const pts = [cur.slice()];
+    labs.forEach((L, k) => {
+      const xL = L.x - g, top = L.y - 70;
+      if (k === 0) pts.push(...bez(cur, [cur[0], cur[1] + 140], [xL, top - 160], [xL, top], 70));
+      else { const y0 = cur[1], len = top - y0, n = Math.max(2, Math.round(len / 8)); for (let i = 1; i <= n; i++) { const t = i / n, y = y0 + len * t; pts.push([xL + Math.sin(t * Math.PI * Math.max(1, Math.round(len / 420))) * 5 * Math.sin(Math.PI * t), y]); } }
+      if (L.num) {
+        // circle the section number once, like a thread wound around a peg, then back to the margin
+        const N = L.num, at = th => [N.cx + N.rx * Math.cos(th), N.cy + N.ry * Math.sin(th)], a0 = 160 * Math.PI / 180, a1 = a0 - 2 * Math.PI - 40 * Math.PI / 180;
+        const S = at(a0), ny = N.cy - 70, ey = N.cy + 70;
+        if (pts[pts.length - 1][1] > ny) pts[pts.length - 1][1] = ny;
+        pts.push(...bez([xL, ny], [xL, N.cy - 24], [S[0] - 18, S[1] - 14], S, 22));
+        for (let i = 1; i <= 48; i++) pts.push(at(a0 + (a1 - a0) * i / 48));
+        const E = at(a1); pts.push(...bez(E, [E[0] + 10, E[1] + 8], [xL, ey - 30], [xL, ey], 22));
+      } else {
+        // no number here: tie a small loop onto the start of the rule
+        pts.push(...bez([xL, top], [xL, L.y - 24], [L.x - 26, L.y], [L.x, L.y], 22));
+        for (let i = 1; i <= 36; i++) { const th = i / 36 * Math.PI * 2; pts.push([L.x + R0 * Math.sin(th), L.y - R0 + R0 * Math.cos(th)]); }
+        pts.push(...bez([L.x, L.y], [L.x + 22, L.y + 4], [xL, L.y + 26], [xL, L.y + 70], 22));
+      }
+      cur = pts[pts.length - 1];
+    });
+    pts.push(...bez(cur, [cur[0], cur[1] + 12], [cur[0] + 3, cur[1] + 22], [cur[0] + 1, cur[1] + 32], 8));
+    P = pts; C = [0]; Y = [P[0][1]];
+    for (let i = 1; i < P.length; i++) { C.push(C[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); Y.push(Math.max(Y[i - 1], P[i][1])); }
+    total = C[C.length - 1];
+    sv.setAttribute('height', H); sv.style.height = H + 'px'; sv.setAttribute('viewBox', `0 0 ${vw} ${H}`); sv.style.width = vw + 'px';
+    path.setAttribute('d', P.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(''));
+    path.style.strokeDasharray = total + ' ' + (total + 10);
+    // the ink turns blush where the night begins
+    const nb = [...main.querySelectorAll('.night')].find(n => n.getBoundingClientRect().height > 0), ny = nb ? nb.getBoundingClientRect().top + scrollY - mt : H + 999;
+    grad.setAttribute('y1', ny - 1); grad.setAttribute('y2', ny + 1);
+    built = true; tick();
+  }
+  const bar = document.getElementById('ltBar'), topH = () => document.querySelector('.top')?.offsetHeight || 64;
+  function tick() {
+    raf = 0;
+    // the tab row only needs its frosted backing once it sticks under the header; in the flow it stays see-through, so the thread isn't cut
+    if (bar && bar.offsetParent) bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= topH() + 1);
+    const docH = document.documentElement.scrollHeight - innerHeight; dusk.style.opacity = (docH > 0 ? Math.min(1, scrollY / docH) : 0) * .3;
+    if (!built || !total) return;
+    const mt = main.getBoundingClientRect().top + scrollY, target = reduce ? 1e9 : scrollY + innerHeight * .72 - mt;
+    let lo = 0, hi = Y.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (Y[m] < target) lo = m + 1; else hi = m; }
+    const len = target >= Y[Y.length - 1] ? total : C[lo];
+    path.style.strokeDashoffset = total - len;
+    const q = P[lo] || P[P.length - 1]; dot.setAttribute('cx', q[0].toFixed(1)); dot.setAttribute('cy', q[1].toFixed(1)); dot.style.opacity = len > 4 ? 1 : 0;
+  }
+  let raf = 0, bt = 0;
+  const later = () => { clearTimeout(bt); bt = setTimeout(build, 140); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', later); new ResizeObserver(later).observe(main);
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  document.getElementById('rest')?.addEventListener('scroll', later, { passive: true });
+  document.fonts.ready.then(later); addEventListener('load', later); later();
 })();
 </script>
 </body>
