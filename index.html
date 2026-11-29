@@ -1380,6 +1380,20 @@ html.lite .rest .bignum{display:none}
 .lt-full span{color:var(--wine);display:inline-block;animation:arBob 2.2s ease-in-out infinite}
 .lt-full:hover{color:var(--wine)}
 @media (prefers-reduced-motion:reduce){html.lite .rest{transition:none}.lt-full span{animation:none}}
+/* end of a slide: not «what's next», but the next chapter — so nobody thinks the short version ends here */
+.lt-nx{display:block;width:100%;margin-top:clamp(44px,6vw,80px);padding:14px 0 0;background:none;border:0;border-top:1px solid #BFB3AC;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.lt-nx-k{display:flex;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.lt-nx-k i{font-style:normal;letter-spacing:.04em;text-transform:none;font-size:13px;color:var(--wine)}
+.lt-nx-t{display:inline-flex;align-items:center;gap:clamp(14px,2vw,26px);margin-top:clamp(14px,2vw,22px);font-family:'Unbounded';font-weight:300;font-size:clamp(32px,4.8vw,60px);line-height:1.05;letter-spacing:-.02em;transition:color .3s}
+.lt-nx-a{flex:none;width:clamp(56px,6vw,88px);height:auto;overflow:visible;fill:none;stroke:var(--wine);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nxBob 2.2s ease-in-out infinite}
+.lt-nx-a path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1)}
+.lt-nx-a .hd{transition-duration:.3s;transition-delay:.7s}
+.lt-nx.seen .lt-nx-a path{stroke-dashoffset:0}
+.lt-nx-s{display:block;margin-top:12px;font-size:clamp(15px,1.3vw,17px);color:var(--mute)}
+.lt-nx:hover .lt-nx-t,.lt-nx:focus-visible .lt-nx-t{color:var(--wine)}
+@keyframes nxBob{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.lt-nx-a{animation:none}.lt-nx-a path{stroke-dashoffset:0;transition:none}}
+html.lite:not(.lt-last) .lt-end{display:none}
 
 /* ---------- v15: calm fork, progress tabs, one "next" control, folded FAQ ---------- */
 .fk-head{display:block;max-width:780px;margin:0 auto;text-align:center}
@@ -3451,6 +3465,17 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
     const tabs = [...ltBar.querySelectorAll('[data-go]')];
     const sNext = document.querySelector('.lt-side.next'), sPrev = document.querySelector('.lt-side.prev');
     let cur = 0, stT = 0;
+    // each slide but the last ends with the next one, by name: «Дальше · ещё 3 раздела → Работы»
+    const LEFT = ['ещё 3 раздела', 'ещё 2 раздела', 'остался последний'];
+    slides.slice(0, -1).forEach((s, i) => {
+      const nx = document.createElement('button'), teaser = (slides[i + 1].querySelector('h2')?.textContent || '').replace(/\s+/g, ' ').trim();
+      nx.type = 'button'; nx.className = 'lt-nx lite-only'; nx.setAttribute('aria-label', 'Дальше: ' + NAMES[i + 1]);
+      nx.innerHTML = `<span class="lt-nx-k"><span>Дальше</span><i>${LEFT[i]}</i></span><span class="lt-nx-t">${NAMES[i + 1]}<svg class="lt-nx-a" viewBox="0 0 80 30" aria-hidden="true"><path pathLength="1" d="M3 17 C 18 9, 32 23, 48 15 S 64 12, 74 14"/><path class="hd" pathLength="1" d="M64 6 Q 70 10, 75 14 Q 69 18, 63 23"/></svg></span><span class="lt-nx-s">${teaser}</span>`;
+      nx.addEventListener('click', () => { slideTo(i + 1); goal('lite_next_card', { slide: NAMES[i + 1] }); });
+      s.appendChild(nx);
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nx.classList.add('seen'); io.disconnect(); } }), { rootMargin: '0px 0px -12% 0px' });
+      io.observe(nx);
+    });
     const hdr = () => document.querySelector('.top').offsetHeight;
     const setHdr = () => root.style.setProperty('--hdr', hdr() + 'px'); setHdr();
     function ltH() { rest.style.height = chosen === 'lite' ? slides[cur].offsetHeight + 'px' : ''; }
@@ -3458,7 +3483,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
       cur = i;
       tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.classList.toggle('past', k < i); t.setAttribute('aria-selected', k === i); });
       const last = i === slides.length - 1;
-      sNext.hidden = last; sPrev.hidden = i === 0; sPrev.classList.toggle('solo', last);
+      sNext.hidden = last; sPrev.hidden = i === 0; sPrev.classList.toggle('solo', last); root.classList.toggle('lt-last', last);
       if (!last) { sNext.querySelector('span').textContent = NAMES[i + 1]; sNext.setAttribute('aria-label', 'Дальше: ' + NAMES[i + 1]); }
       if (i) { sPrev.querySelector('span').textContent = NAMES[i - 1]; sPrev.setAttribute('aria-label', 'Назад: ' + NAMES[i - 1]); }
       ltH(); if (typeof ltPing === 'function') ltPing();
