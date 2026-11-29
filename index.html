@@ -1774,10 +1774,10 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
 <div class="lt-bar lite-only" id="ltBar">
   <div class="lt-wrap">
     <div class="lt-tabs" role="tablist" aria-label="Коротко о студии">
-      <button type="button" role="tab" data-go="0" aria-selected="true" class="on"><i>02</i>Суть</button>
-      <button type="button" role="tab" data-go="1" aria-selected="false"><i>03</i>Работы</button>
-      <button type="button" role="tab" data-go="2" aria-selected="false"><i>04</i>Цены</button>
-      <button type="button" role="tab" data-go="3" aria-selected="false"><i>05</i>Вопросы</button>
+      <button type="button" role="tab" data-go="0" aria-selected="true" class="on">Суть</button>
+      <button type="button" role="tab" data-go="1" aria-selected="false">Работы</button>
+      <button type="button" role="tab" data-go="2" aria-selected="false">Цены</button>
+      <button type="button" role="tab" data-go="3" aria-selected="false">Вопросы</button>
     </div>
   </div>
 </div>
@@ -3396,14 +3396,16 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
     const AFTER = ['tools', 'work', 'price', 'faq', 'hello'];
     let fGen = 0, drawn = false, chosen = null, stLen = [];
     function renum() {
-      const skip = chosen === 'lite' ? 'full-only' : 'lite-only'; let k = 0;
+      // numbers follow what you see top to bottom. In the short version the four slides are pages of ONE stop:
+      // they all carry the same number (01 · 02 · 03 for whichever slide is open · 04 Что дальше), so it never jumps 02 → 06
+      const lite = chosen === 'lite', skip = lite ? 'full-only' : 'lite-only', SL = ['brief', 'work', 'price', 'faq']; let k = 0, slideN = '';
       numSecs.forEach(s => {
         if (s.classList.contains(skip)) return;
-        const n = String(++k).padStart(2, '0'); s.querySelector(':scope > .lab span:last-child').textContent = n;
+        const n = lite && SL.includes(s.id) ? (slideN ||= String(++k).padStart(2, '0')) : String(++k).padStart(2, '0');
+        s.querySelector(':scope > .lab span:last-child').textContent = n;
         const bn = s.querySelector(':scope > .bignum'); if (bn) { bn.textContent = n; bn.classList.toggle('l', k % 2 === 1); bn.classList.toggle('r', k % 2 === 0); }
       });
       // every stop is numbered, the fork too: the short version's tabs and its closing «Что дальше» follow the same count
-      document.querySelectorAll('.lt-tabs [data-go]').forEach((t, i) => { const n = document.querySelector(`#${['brief', 'work', 'price', 'faq'][i]} > .lab span:last-child`)?.textContent; const ii = t.querySelector('i'); if (n && ii) ii.textContent = n; });
       const le = document.querySelector('.lt-end .lab span:last-child'); if (le) le.textContent = chosen === 'lite' ? String(k + 1).padStart(2, '0') : '';
     }
     const f1 = v => v.toFixed(1);
