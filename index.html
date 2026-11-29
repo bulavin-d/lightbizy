@@ -135,7 +135,7 @@
      "name": "Сколько это стоит?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ориентиры — в блоке «Сколько стоит» выше: сайт от $300, бот от $350. Цена растёт только от объёма задачи. Точную сумму называем до старта и фиксируем в договоре. Без сюрпризов потом."
+      "text": "Ориентиры: сайт — от $300, бот для записи — от $350, бот-магазин — от $600, Mini App — от $800. Цена зависит только от объёма задачи. Точную сумму называем до старта и фиксируем в договоре. Без сюрпризов потом."
      }
     },
     {
@@ -1261,6 +1261,10 @@ dialog::backdrop{background:rgba(23,16,15,.32);backdrop-filter:blur(6px);-webkit
 .send:hover{color:var(--wine)}.send:hover i{transform:translateX(6px)}
 .send:disabled{opacity:.5;cursor:default}
 .note{font-size:12px;color:var(--mute);margin:0;max-width:42ch}
+.fld.bad label b,.fld.bad .lb b{color:var(--wine);transition:color .3s}
+.fhint{margin:-14px 0 0;font-size:13px;color:var(--wine)}.fhint[hidden]{display:none}
+.ferr{margin:-8px 0 0;font-size:14px;line-height:1.5;color:var(--wine);max-width:46ch}
+.ferr a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .note a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .done{display:none;flex-direction:column;gap:16px;margin-top:10vh}
 .done svg{width:74px;height:60px;overflow:visible}
@@ -1905,7 +1909,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
   <div class="ddl ddl-q" aria-hidden="true"></div>
   <div class="fq-fold"><div class="faq" id="faqList">
     <details><summary>Вы делаете только сайты и ботов?<i aria-hidden="true">+</i></summary><div class="ans"><p>Нет. Мы умеем почти всё, что нужно бизнесу онлайн: сайты, боты, Mini App, дизайн, креативные идеи и логику того, как всё это работает вместе. Каждый проект собираем индивидуально под ваш запрос, без готовых пакетов.</p><p>Сначала разбираемся в задаче: где теряются клиенты, что съедает ваше время. Потом предлагаем решение — иногда это сайт, иногда бот, иногда их связка или просто правильно выстроенный процесс.</p><p>И мы дотошные: доводим работу до результата, которым вы правда довольны, а не до «сдали и забыли».</p></div></details>
-    <details><summary>Сколько это стоит?<i aria-hidden="true">+</i></summary><div class="ans"><p>Ориентиры — в блоке «Сколько стоит» выше: сайт от $300, бот от $350. Цена растёт только от объёма задачи.</p><p>Точную сумму называем до старта и фиксируем в договоре. Без сюрпризов потом.</p></div></details>
+    <details><summary>Сколько это стоит?<i aria-hidden="true">+</i></summary><div class="ans"><p>Ориентиры: сайт — от $300, бот для записи — от $350, бот-магазин — от $600, Mini App — от $800. Цена зависит только от объёма задачи.</p><p>Точную сумму называем до старта и фиксируем в договоре. Без сюрпризов потом.</p></div></details>
     <details><summary>Как проходит оплата?<i aria-hidden="true">+</i></summary><div class="ans"><p>Официально: по договору, с закрывающими документами. Для старта — $100, остальное двумя частями по ходу работы.</p><p>Можно в рассрочку без процентов на 3 месяца.</p></div></details>
     <details><summary>Сколько по времени?<i aria-hidden="true">+</i></summary><div class="ans"><p>Обычно 2–3 недели с момента, когда есть всё нужное.</p><p>Точный срок скажем, когда разберём задачу.</p></div></details>
     <details><summary>Что нужно от меня?<i aria-hidden="true">+</i></summary><div class="ans"><p>Почти ничего. Мы подготовим для вас короткий список вопросов, чтобы снять лишние хлопоты, и будем отталкиваться от ваших ответов.</p><p>Вам останется проверить результат.</p></div></details>
@@ -2269,20 +2273,22 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
             <label class="chan"><input type="radio" name="channel" value="Instagram"><span>Instagram</span></label>
             <label class="chan"><input type="radio" name="channel" value="Звонок"><span>Звонок</span></label>
           </fieldset>
-          <input id="f-contact" class="ym-disable-keys ym-hide-content" name="contact" required placeholder="@ваш_ник" aria-label="Ваш ник или номер"><span class="uline" aria-hidden="true"></span>
+          <input id="f-contact" class="ym-disable-keys ym-hide-content" name="contact" required placeholder="@ваш_ник" aria-label="Ваш ник или номер" aria-describedby="f-chint"><span class="uline" aria-hidden="true"></span>
         </div>
+        <p class="fhint" id="f-chint" hidden>Похоже, в номере не хватает цифр</p>
         <p class="callnote" id="callnote" hidden>Звоним только по Казахстану. Из других стран удобнее Telegram или WhatsApp.</p>
         <div class="fld"><label for="f-brand"><span class="no">03</span><b>Ссылка на бренд</b> (если есть)</label><input id="f-brand" class="ym-disable-keys ym-hide-content" name="brand" placeholder="instagram.com/… или сайт"><span class="uline" aria-hidden="true"></span></div>
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="fld"><label for="f-msg"><span class="no">04</span><b>Пара слов о задаче</b> (необязательно)</label><textarea id="f-msg" class="ym-disable-keys ym-hide-content" name="msg" placeholder="Например: хотим онлайн-запись и сертификаты к Новому году"></textarea><span class="uline" aria-hidden="true"></span></div>
         <button class="send" type="submit"><span class="mk-o">Отправить</span><i aria-hidden="true">→</i></button>
+        <p class="ferr" id="ferr" role="alert" hidden>Не получилось отправить — похоже, пропал интернет. Попробуйте ещё раз или напишите нам напрямую: <a href="https://t.me/bulavind" target="_blank" rel="noopener">Телеграм</a> · <a href="https://wa.me/77001617574" target="_blank" rel="noopener">WhatsApp</a></p>
         <p class="note">Ответим в течение дня там, где вам удобно. Отправляя заявку, вы соглашаетесь с <a href="/privacy.html" data-priv>политикой обработки персональных данных</a>.</p>
       </div>
     </form>
     <div class="done" role="status">
       <svg viewBox="0 0 74 60" aria-hidden="true"><path d="M4 32 C 12 38, 18 44, 26 52 C 36 34, 52 14, 70 4"/></svg>
       <h3>Спасибо!</h3>
-      <p class="lead">Заявка у нас. Посмотрим ваш бренд и напишем с готовой идеей.</p>
+      <p class="lead" id="doneT">Заявка у нас. Посмотрим ваш бренд и напишем с готовой идеей.</p>
     </div>
   </div>
 </dialog>
@@ -2579,7 +2585,18 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
     pth.setAttribute('d', loop ? loopPath(w + padX * 2, h + padY * 2) : underPath(w, h));
     sv.appendChild(pth); el.appendChild(sv);
     const L = pth.getTotalLength(); pth.style.strokeDasharray = L; pth.style.strokeDashoffset = L;
+    el.dataset.mw = w; el.dataset.mh = h; markRO.observe(el);
   }
+  // a mark drawn while its block was hidden (a closed fold, the end block of the short version, a font still loading)
+  // comes out the wrong size; when the host's real size changes, redraw it — and keep it drawn if it already was
+  const markRO = new ResizeObserver(es => es.forEach(e => {
+    const m = e.target, w = m.offsetWidth, h = m.offsetHeight, old = m.querySelector(':scope > svg');
+    if (!w || !h || !old || (Math.abs(w - m.dataset.mw) < 2 && Math.abs(h - m.dataset.mh) < 2)) return;
+    const drawn = old.querySelector('path')?.style.strokeDashoffset === '0'; old.remove(); addMark(m, m.classList.contains('mk-o'));
+    const p = m.querySelector(':scope > svg path');
+    if (drawn) { p.style.transition = 'none'; p.style.strokeDashoffset = 0; requestAnimationFrame(() => requestAnimationFrame(() => p.style.transition = '')); }
+    else { const io = new IntersectionObserver(x => x.forEach(k => { if (k.isIntersecting) { p.style.strokeDashoffset = 0; io.disconnect(); } }), { rootMargin: '0px 0px -12% 0px' }); io.observe(m); }
+  }));
   const marks = [...document.querySelectorAll('.mk, .mk-o')].filter(m => !m.closest('dialog'));
   const mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pth = e.target.querySelector(':scope > svg path'); if (pth) pth.style.strokeDashoffset = 0; mio.unobserve(e.target); } }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
   document.fonts.ready.then(() => setTimeout(() => marks.forEach(m => { addMark(m, m.classList.contains('mk-o')); mio.observe(m); }), 80));
@@ -3468,7 +3485,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
     // each slide but the last ends with the next one, by name: «Дальше · ещё 3 раздела → Работы»
     const LEFT = ['ещё 3 раздела', 'ещё 2 раздела', 'остался последний'];
     slides.slice(0, -1).forEach((s, i) => {
-      const nx = document.createElement('button'), teaser = (slides[i + 1].querySelector('h2')?.textContent || '').replace(/\s+/g, ' ').trim();
+      const nx = document.createElement('button'), h2 = slides[i + 1].querySelector('h2'), teaser = h2 ? [...h2.childNodes].map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim() : '';
       nx.type = 'button'; nx.className = 'lt-nx lite-only'; nx.setAttribute('aria-label', 'Дальше: ' + NAMES[i + 1]);
       nx.innerHTML = `<span class="lt-nx-k"><span>Дальше</span><i>${LEFT[i]}</i></span><span class="lt-nx-t">${NAMES[i + 1]}<svg class="lt-nx-a" viewBox="0 0 80 30" aria-hidden="true"><path pathLength="1" d="M3 17 C 18 9, 32 23, 48 15 S 64 12, 74 14"/><path class="hd" pathLength="1" d="M64 6 Q 70 10, 75 14 Q 69 18, 63 23"/></svg></span><span class="lt-nx-s">${teaser}</span>`;
       nx.addEventListener('click', () => { slideTo(i + 1); goal('lite_next_card', { slide: NAMES[i + 1] }); });
@@ -3685,7 +3702,7 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
       if (d && d.open) d.close();
     });
   }
-  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); goal('form_open', { from: (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) }); sheet.classList.remove('sent'); dlg.showModal(); requestAnimationFrame(decorate); setTimeout(() => document.getElementById('f-name').focus(), 450); }));
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); goal('form_open', { from: (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) }); sheet.classList.remove('sent'); document.getElementById('ferr').hidden = true; dlg.showModal(); requestAnimationFrame(decorate); setTimeout(() => document.getElementById('f-name').focus(), 450); }));
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   const PH = { Telegram: '@ваш_ник', WhatsApp: '+7 700 000 00 00', Instagram: '@ваш_инстаграм', 'Звонок': '+7 700 000 00 00' };
@@ -3700,16 +3717,20 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
       const L = pth.getTotalLength(); pth.style.strokeDasharray = L; pth.style.strokeDashoffset = c.classList.contains('on') ? 0 : L;
     });
   }
-  chans.forEach(c => c.querySelector('input').addEventListener('change', () => {
+  function syncChan() {
     chans.forEach(x => { const on = x.querySelector('input').checked; x.classList.toggle('on', on); const pth = x.querySelector('path'); if (pth) pth.style.strokeDashoffset = on ? 0 : pth.getTotalLength(); });
-    cinput.placeholder = PH[form.elements['channel'].value] || ''; document.getElementById('callnote').hidden = form.elements['channel'].value !== 'Звонок'; cinput.focus();
-  }));
+    cinput.placeholder = PH[form.elements['channel'].value] || ''; document.getElementById('callnote').hidden = form.elements['channel'].value !== 'Звонок';
+    document.getElementById('f-chint').hidden = true; cinput.closest('.fld').classList.remove('bad');
+  }
+  chans.forEach(c => c.querySelector('input').addEventListener('change', () => { syncChan(); cinput.focus(); }));
   const sendMark = form.querySelector('.send .mk-o'), headMark = sheet.querySelector('h3 .mk');
   function decorate() {
     chanLoops();
     [[sendMark, true], [headMark, false]].forEach(([el, loop]) => { el.querySelector(':scope > svg')?.remove(); addMark(el, loop); setTimeout(() => { const pth = el.querySelector(':scope > svg path'); if (pth) pth.style.strokeDashoffset = 0; }, 350); });
   }
-  form.querySelectorAll('input,textarea').forEach(i => i.addEventListener('input', () => i.closest('.fld')?.classList.remove('bad')));
+  form.querySelectorAll('input,textarea').forEach(i => i.addEventListener('input', () => { i.closest('.fld')?.classList.remove('bad'); if (i === cinput) document.getElementById('f-chint').hidden = true; }));
+  const sendLbl = sendMark.firstChild, ferr = document.getElementById('ferr');
+  const isPhone = () => /WhatsApp|Звонок/.test(form.elements['channel'].value);
   { // cookie notice: shown once, the acknowledgement is kept in this browser
     const n = document.getElementById('ckNote'); let seen = false;
     try { seen = localStorage.getItem('lbz-ck') === '1'; } catch (e) {}
@@ -3719,17 +3740,25 @@ html.lite .ddl svg{position:relative;top:0;margin-top:14px}
   form.addEventListener('submit', e => {
     e.preventDefault();
     const need = [form.elements['name'], form.elements['contact']].filter(i => !i.value.trim());
+    // a phone for WhatsApp or a call needs at least a real number of digits
+    const shortNum = !need.includes(cinput) && isPhone() && cinput.value.replace(/\D/g, '').length < 8;
+    if (shortNum) { need.push(cinput); document.getElementById('f-chint').hidden = false; }
     need.forEach(i => i.closest('.fld').classList.add('bad'));
     if (need.length) { need[0].focus(); return; }
     const data = Object.fromEntries(new FormData(form));
     try { data.meta = leadMeta(); } catch (e) {}
-    const done = () => { sheet.classList.add('sent'); form.reset(); goal('form_sent', { channel: data.channel, version: document.documentElement.classList.contains('lite') ? 'Минута' : 'Пять минут' }); };
+    const done = () => {
+      // the thank-you line follows what the person actually left
+      const ch = data.channel, where = { Telegram: 'в Телеграм', WhatsApp: 'в WhatsApp', Instagram: 'в Instagram' }[ch];
+      document.getElementById('doneT').textContent = 'Заявка у нас. ' + (data.brand?.trim() ? 'Посмотрим ваш бренд и ' + (where ? 'напишем ' + where : 'позвоним') + ' с готовой идеей.' : (where ? 'Напишем вам ' + where : 'Позвоним вам') + ' в течение дня.');
+      sheet.classList.add('sent'); form.reset(); syncChan(); goal('form_sent', { channel: data.channel, version: document.documentElement.classList.contains('lite') ? 'Минута' : 'Пять минут' });
+    };
     if (!LEAD_URL) { done(); return; }
-    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Отправляем…';
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; sendLbl.nodeValue = 'Отправляем…'; ferr.hidden = true;
     fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(r => { if (!r.ok) throw 0; done(); })
-      .catch(() => { alert('Не получилось отправить. Напишите нам в Телеграм, пожалуйста.'); })
-      .finally(() => { btn.disabled = false; btn.textContent = 'Отправить →'; });
+      .catch(() => { ferr.hidden = false; goal('form_fail', { channel: data.channel }); })
+      .finally(() => { btn.disabled = false; sendLbl.nodeValue = 'Отправить'; });
   });
 })();
 </script>
